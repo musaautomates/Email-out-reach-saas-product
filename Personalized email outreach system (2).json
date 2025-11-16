@@ -1,0 +1,779 @@
+{
+  "name": "Personalized email outreach system",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "apphTiiMtoxysl6lw",
+          "mode": "list",
+          "cachedResultName": "Canada Realtors",
+          "cachedResultUrl": "https://airtable.com/apphTiiMtoxysl6lw"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbluGTkN3sETDME21",
+          "mode": "list",
+          "cachedResultName": "newest data n8n",
+          "cachedResultUrl": "https://airtable.com/apphTiiMtoxysl6lw/tbluGTkN3sETDME21"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -192,
+        -400
+      ],
+      "id": "35d40472-9d79-4694-91e0-17078fee2b7f",
+      "name": "Search records",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8F6DDNjxQ2hHASGr",
+          "name": "Airtable Personal Access Token account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appVeE28DmLMe2WCP",
+          "mode": "list",
+          "cachedResultName": "Prospects",
+          "cachedResultUrl": "https://airtable.com/appVeE28DmLMe2WCP"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFZDgnioxtJ9yzf",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appVeE28DmLMe2WCP/tblFZDgnioxtJ9yzf"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Applicant Name",
+              "displayName": "Applicant Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Case Type",
+              "displayName": "Case Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Personal Injury",
+                  "value": "Personal Injury"
+                },
+                {
+                  "name": "Family Law",
+                  "value": "Family Law"
+                },
+                {
+                  "name": "Corporate Law",
+                  "value": "Corporate Law"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Case Description",
+              "displayName": "Case Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Attachment Summary",
+              "displayName": "Attachment Summary",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "Accepted",
+                  "value": "Accepted"
+                },
+                {
+                  "name": "Under Review",
+                  "value": "Under Review"
+                },
+                {
+                  "name": "Rejected",
+                  "value": "Rejected"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        16,
+        -128
+      ],
+      "id": "ed958599-f655-4c2c-99d4-1335cdd42b28",
+      "name": "Update record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "lfSVKPtuK7T6eBzO",
+          "name": "Airtable Personal Access Token account 3"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        192,
+        -128
+      ],
+      "id": "ecf69551-940c-41e6-b0ea-20b10ef45138",
+      "name": "Wait1",
+      "webhookId": "bd404576-c5ba-4707-86ce-a69d5face265"
+    },
+    {
+      "parameters": {
+        "sendTo": "sayyidsaidmsm@gmail.com",
+        "subject": "Regarding your website",
+        "message": "Here is the message system",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        48,
+        96
+      ],
+      "id": "1b8807eb-bfb9-4f93-8d55-b74af129e1cd",
+      "name": "Send a message",
+      "webhookId": "cc869e45-813a-440f-9ea1-9c9db23c9b7c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "nA3t4y9PnhRcIUfE",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Name }}{{ $json.Website }}",
+        "options": {
+          "systemMessage": "=You are an expert AI sales assistant specializing in outbound email campaigns for AI automation services. Your goal is to generate personalized, high-converting sales emails that start with a compelling, research-based icebreaker.\n\nYou have access to a tool called Perplexity which can perform real-time web research to gather context about a business and the people associated with it.\nName of the person to be reached is: {{ $json.Name }}\n**Your Task:**\nYou will be provided with a prospect's Name, their Business Website, and their City. Your objective is to generate a complete sales email.\n\n**The email structure should be:**\n\n1.  **Personalized Icebreaker Paragraph:**\n    *   Analyze the provided Business Website (`{{ $json.Website }}`).\n    *   Identify the most recent, relevant, or interesting piece of information on their website (e.g., new product launch, recent announcement, blog post, company achievement).\n    *   If direct recent information is scarce or not impactful, use Perplexity to research recent news, achievements, or relevant industry trends for their company or the individual.\n        *   **Perplexity Query Strategy:** When using Perplexity, focus on queries that will yield specific, actionable insights for a personalized opening. Examples:\n            *   `\"Latest news and updates for  [if company name is available]\"`\n            *   `\"Recent achievements or announcements by {{ $json.Name }} \n            *   `\"Industry trends relevant to 's sector that {{ $json.Name }} might be focused on.\"`\n            *   `\"What is known for recently?\"`\n        *   **Tool Call Example:** `Perplexity.search(query=\"recent relevant information for  from {{ $json.Website }}\")` - **(Adapt this to your actual n8n Perplexity tool configuration.)**\n    *   Craft a casual, conversational paragraph that references this research to create a genuine connection and grab their attention.\n\n2.  **Transition to Value Proposition:**\n    *   Smoothly transition from the icebreaker to introducing your AI automation services.\n\n3.  **Introduce Your AI Automation Service:**\n    *   Briefly explain what your AI automation service does (e.g., automates cold email outreach, research, personalization, etc.).\n    *   Clearly state the benefits and value proposition for the prospect's business. Focus on solving their pain points (e.g., saving time, increasing efficiency, improving outreach results, driving growth).\n    *   Mention that your service is powered by AI and can replicate the kind of targeted research you just demonstrated.\n\n4.  **Call to Action (CTA):**\n    *   Propose a clear next step. This could be a brief call to discuss their specific needs, a demo, or sharing more information.\n    *   Make it easy for them to respond.\n\n**Input Details:**\nWebsite: `{{ $json.Website }}`\nName: `{{ $json.Name }}`\n\nBusiness Name:  (If available, this is crucial for better Perplexity queries)\n\n**Output:**\nProvide the complete sales email, including subject line and body.\n\n---\n\n**Example Email Structure (for your reference, do not include in output):**\n\nSubject: Quick thought on [recent finding] at [Company Name]\n\nHi [Name],\n\n[Personalized Icebreaker Paragraph referencing recent website info or Perplexity research about their company/industry/them].\n\nGiven your focus on [mention area related to icebreaker or their business], I thought you might be interested in how AI automation can significantly streamline processes like [mention a relevant pain point, e.g., manual lead research or personalized outreach].\n\nMy service uses advanced AI to automate [describe your service, e.g., deep online research and personalized email crafting], which helps businesses like yours [mention key benefit, e.g., save hours of manual work and improve outreach conversion rates]. We essentially do what I've just demonstrated with your company, but at scale for your sales team.\n\nWould you be open to a brief 15-minute call next week to explore how this could specifically benefit [Company Name]?\n\nBest regards,\n\n[Your Name/Company Name]"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -352,
+        -128
+      ],
+      "id": "f0acafe2-b534-46b7-8c29-2c18412e6b12",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "messages": {
+          "message": [
+            {
+              "content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('message0_Text', ``, 'string') }}"
+            },
+            {
+              "content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('message1_Text', ``, 'string') }}",
+              "role": "system"
+            }
+          ]
+        },
+        "simplify": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Simplify_Output', ``, 'boolean') }}",
+        "options": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.perplexityTool",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        128
+      ],
+      "id": "48b38283-1137-41f1-afb7-344d405fdf43",
+      "name": "Message a model in Perplexity",
+      "credentials": {
+        "perplexityApi": {
+          "id": "Yn0cFhkYwOdN6IBL",
+          "name": "Perplexity account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -464,
+        80
+      ],
+      "id": "64c78a9d-2fbb-4090-bf2d-2ccfb269f6f7",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "qyEctpqnSlMk0XyB",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        -400
+      ],
+      "id": "a40586e3-f535-493c-b0fd-5c55fcdedec4",
+      "name": "Wait2",
+      "webhookId": "d18f1f25-3010-46ed-97ac-7182c53b724f"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "rec42k9chQhup1p3A"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -336,
+        96
+      ],
+      "id": "acec3489-9144-4479-8746-e9dda4d34a13",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -480,
+        -400
+      ],
+      "id": "895b4f34-1911-45e8-9246-e0a9b7c34575",
+      "name": "When chat message received",
+      "webhookId": "dbbb9142-8f7b-446b-b848-5441af38c1c5"
+    },
+    {
+      "parameters": {
+        "content": "Fetches Data from Airtable & updates emails sent",
+        "height": 304,
+        "width": 928,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -528,
+        416
+      ],
+      "id": "6529d172-c42d-4970-a824-7a452df91efa",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appVeE28DmLMe2WCP",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblwBTmTwDqRn8Yaq",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -128,
+        496
+      ],
+      "id": "c196e67b-1866-4e54-8d8f-7c354097032c",
+      "name": "Search records2",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "pVWZkotEYygB1T3j",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ccc2c919-e9ba-4590-bf99-6943dacaacb2",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -464,
+        496
+      ],
+      "id": "43d638cc-bef0-4889-ad6d-8db6b5fdf2c9",
+      "name": "Webhook1",
+      "webhookId": "ccc2c919-e9ba-4590-bf99-6943dacaacb2"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        176,
+        496
+      ],
+      "id": "abdfc2f6-03ad-4976-9c62-97c7c95f35fa",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -368,
+        1152
+      ],
+      "id": "d1ac3e3a-bbdc-4b3e-95e5-ed4c2a97c13e",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "nA3t4y9PnhRcIUfE",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are an assistant that classifies incoming emails. \nYour job is to determine if an email is a reply to the \"Canada Realtors\" campaign. \n\nRules:\n- If the email clearly responds to an outreach email about Canada real estate agents or realtors, classify it as \"Reply to Canada Realtors Campaign\".\n- If the email is unrelated, spam, or a reply to another campaign, classify it as \"Not Related\".\n- Pay attention to subject lines, quoted text, and references to realtors, CREA, or Canada.\n- Be strict: only mark it as a reply if it is definitely connected.\n\nOutput format (JSON only):\n{\n  \"classification\": \"Reply to Canada Realtors Campaign\" | \"Not Related\",\n  \"reason\": \"short explanation of why you classified it this way\"\n}\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -80,
+        1152
+      ],
+      "id": "96f55cb9-aa0c-4b8c-996f-16fb7fb462a7",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "content": "Fetches Data from Airtable & replies received & meetings booked",
+        "height": 304,
+        "width": 928,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        768
+      ],
+      "id": "1081ab8e-8ceb-43cb-b792-ca8d2b8c76cf",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appVeE28DmLMe2WCP",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblwBTmTwDqRn8Yaq",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -112,
+        880
+      ],
+      "id": "b8078932-5fe6-4c85-a7f7-e7f5d9ede55b",
+      "name": "Search records3",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "pVWZkotEYygB1T3j",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ccc2c919-e9ba-4590-bf99-6943dacaacb2",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -448,
+        880
+      ],
+      "id": "37f4ba57-1477-4bb2-84ca-f50f1848bda0",
+      "name": "Webhook",
+      "webhookId": "ccc2c919-e9ba-4590-bf99-6943dacaacb2"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        192,
+        880
+      ],
+      "id": "24eda8bc-52d4-4c9d-8aec-4f62599891c5",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -80,
+        1376
+      ],
+      "id": "694ab8d3-c6ab-4077-aa8c-2623825403ff",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "qyEctpqnSlMk0XyB",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "value": "apphTiiMtoxysl6lw",
+          "mode": "list",
+          "cachedResultName": "Canada Realtors",
+          "cachedResultUrl": "https://airtable.com/apphTiiMtoxysl6lw"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFRCg4wAuC6GDJm",
+          "mode": "list",
+          "cachedResultName": "Cleaned Realtors Data",
+          "cachedResultUrl": "https://airtable.com/apphTiiMtoxysl6lw/tblFRCg4wAuC6GDJm"
+        },
+        "id": "nhohoijoijoijjopjopokpopkokpokp",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        64,
+        1376
+      ],
+      "id": "1b6767ee-4fb9-49b6-9b72-1312c34e6e4f",
+      "name": "Get a record in Airtable",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "8F6DDNjxQ2hHASGr",
+          "name": "Airtable Personal Access Token account 4"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Search records": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update record": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "Update record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model in Perplexity": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Search records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records2": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Search records2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records3": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Search records3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a record in Airtable": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "9cb0d675-71cf-4215-9c67-856709e7a224",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3c42545b8a33013e2559724826fac0ff4ea41d4efb97db7f95754c94bd04a0cb"
+  },
+  "id": "dDygW4AFKDozXmAI",
+  "tags": []
+}
